@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENSAKU 玄作 — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=Noto+Serif+Thai:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #4a3f30;
+    --ink-light: #8a7a65;
+    --ink-faint: #c8b89a;
+    --paper: #f7f3ec;
+    --paper-warm: #efe9de;
+    --gold: #9a7a3a;
+    --gold-light: #c8a855;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* Washi paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Subtle ink wash edges */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(90,70,40,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 100% 100%, rgba(90,70,40,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(90,70,40,0.03) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0 2rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 0 0;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .lang-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    border: 0.5px solid var(--ink-faint);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── MAIN ── */
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 0;
+    gap: 0;
+  }
+
+  /* Brush ink mark above logo */
+  .ink-mark {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--ink-faint), transparent);
+    margin-bottom: 2rem;
+    animation: fadeUp 1.4s ease both 0.2s;
+  }
+
+  /* Ensō */
+  .enso-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2rem;
+    animation: fadeUp 1.4s ease both 0.3s;
+  }
+
+  .enso-wrap svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Brand name */
+  .brand-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 200;
+    font-size: clamp(13px, 3vw, 16px);
+    letter-spacing: 0.5em;
+    color: var(--ink-light);
+    margin-bottom: 0.6rem;
+    animation: fadeUp 1.4s ease both 0.4s;
+  }
+
+  .brand-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 10vw, 64px);
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1.4s ease both 0.5s;
+  }
+
+  /* Thin rule */
+  .rule {
+    width: 80px;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.8rem auto;
+    animation: fadeUp 1.4s ease both 0.6s;
+  }
+
+  /* Slogan */
+  .slogan-en {
+    font-size: clamp(13px, 2.5vw, 16px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-mid);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    animation: fadeUp 1.4s ease both 0.7s;
+  }
+
+  .slogan-th {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1.4s ease both 0.8s;
+  }
+
+  /* Coming soon badge */
+  .coming-badge {
+    margin: 2.5rem auto 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeUp 1.4s ease both 0.9s;
+  }
+
+  .badge-line {
+    width: 28px;
+    height: 0.5px;
+    background: var(--ink-faint);
+  }
+
+  .badge-text {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  /* Email form */
+  .form-wrap {
+    margin-top: 2.5rem;
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp 1.4s ease both 1s;
+  }
+
+  .form-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .form-label span {
+    font-family: 'Noto Serif Thai', serif;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+  }
+
+  .input-row {
+    display: flex;
+    border-bottom: 1px solid var(--ink-faint);
+    transition: border-color 0.3s;
+  }
+
+  .input-row:focus-within {
+    border-color: var(--ink-mid);
+  }
+
+  .input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink);
+    padding: 8px 0;
+    letter-spacing: 0.05em;
+  }
+
+  .input-row input::placeholder {
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  .input-row button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 0 8px 16px;
+    color: var(--ink-mid);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+
+  .input-row button:hover {
+    color: var(--gold);
+  }
+
+  .form-note {
+    margin-top: 0.8rem;
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .form-note span {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 10px;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .success-msg.show { display: block; }
+
+  .success-msg p {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-mid);
+    letter-spacing: 0.05em;
+  }
+
+  .success-msg small {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 11px;
+    color: var(--ink-light);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Social links */
+  .social-wrap {
+    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: fadeUp 1.4s ease both 1.1s;
+  }
+
+  .social-link {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .social-link:hover { color: var(--gold); }
+
+  .social-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0 2.5rem;
+    animation: fadeUp 1.4s ease both 1.2s;
+  }
+
+  .footer-text {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ── DECORATIVE ── */
+  .corner-mark {
+    position: fixed;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 200;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .corner-mark.tl { top: 2rem; left: 2rem; }
+  .corner-mark.tr { top: 2rem; right: 2rem; }
+  .corner-mark.bl { bottom: 2rem; left: 2rem; }
+  .corner-mark.br { bottom: 2rem; right: 2rem; }
+
+  /* Vertical text sides */
+  .side-text {
+    position: fixed;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 9px;
+    font-weight: 200;
+    letter-spacing: 0.3em;
+    color: var(--ink-faint);
+    writing-mode: vertical-rl;
+    pointer-events: none;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .side-text.left { left: 1.5rem; }
+  .side-text.right { right: 1.5rem; transform: translateY(-50%) rotate(180deg); }
+
+  @media (max-width: 480px) {
+    .side-text, .corner-mark { display: none; }
+    .page { padding: 0 1.5rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes drawEnso {
+    from { stroke-dashoffset: 600; }
+    to   { stroke-dashoffset: 80; }
+  }
+
+  .enso-path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: drawEnso 2.2s cubic-bezier(0.4,0,0.2,1) forwards 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorative corners -->
+<span class="corner-mark tl">玄</span>
+<span class="corner-mark tr">作</span>
+<span class="corner-mark bl">職</span>
+<span class="corner-mark br">人</span>
+
+<!-- Vertical side text -->
+<span class="side-text left">Japanese Craft — Coming Soon</span>
+<span class="side-text right">งานฝีมือจากญี่ปุ่น</span>
+
+<div class="page">
+
+  <header>
+    <span class="lang-tag">EN · TH</span>
+  </header>
+
+  <main>
+
+    <div class="ink-mark"></div>
+
+    <!-- Ensō logo -->
+    <div class="enso-wrap">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <filter id="roughen">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="8" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <!-- Ensō brush circle -->
+        <path class="enso-path"
+          d="M62 14 C94 13 108 38 108 60 C108 88 88 107 60 107 C32 107 12 88 12 60 C12 36 28 16 52 13"
+          stroke="#1a1410"
+          stroke-width="5"
+          stroke-linecap="round"
+          fill="none"
+          filter="url(#roughen)"
+          opacity="0.85"
+        />
+        <!-- 玄作 inside -->
+        <text x="60" y="70" text-anchor="middle"
+          font-family="'Noto Serif JP', serif"
+          font-weight="300"
+          font-size="26"
+          fill="#1a1410"
+          opacity="0.9"
+          style="animation: fadeUp 1.4s ease both 1.5s"
+        >玄作</text>
+      </svg>
+    </div>
+
+    <p class="brand-jp">げんさく</p>
+    <h1 class="brand-en">GENSAKU</h1>
+
+    <div class="rule"></div>
+
+    <p class="slogan-en">"The spirit of the shokunin, in your hands."</p>
+    <p class="slogan-th">วิญญาณของโชคุนิน สู่มือคุณ</p>
+
+    <div class="coming-badge">
+      <span class="badge-line"></span>
+      <span class="badge-text">Coming Soon</span>
+      <span class="badge-line"></span>
+    </div>
+
+    <!-- Email form -->
+    <div class="form-wrap">
+      <label class="form-label">
+        Be the first to know &nbsp;·&nbsp; <span>รับข่าวสารก่อนใคร</span>
+      </label>
+
+      <div id="formArea">
+        <form id="gensakuForm" action="https://formspree.io/f/mqewnrnl" method="POST">
+          <div class="input-row">
+            <input type="email" name="email" id="emailInput" placeholder="your@email.com" autocomplete="email" required />
+            <button type="submit">Notify me →</button>
+          </div>
+        </form>
+        <p class="form-note">No spam. Just the moment we launch. &nbsp;·&nbsp; <span>ไม่มีสแปม</span></p>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <p>Thank you. We'll be in touch.</p>
+        <small>ขอบคุณค่ะ — เราจะติดต่อกลับเร็วๆ นี้</small>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div class="social-wrap">
+      <a href="https://instagram.com/gensaku" class="social-link" target="_blank">Instagram</a>
+      <span class="social-dot"></span>
+      <a href="https://line.me" class="social-link" target="_blank">LINE</a>
+      <span class="social-dot"></span>
+      <a href="mailto:hello@gensaku.com" class="social-link">Contact</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-text">© 2026 GENSAKU 玄作 &nbsp;·&nbsp; Japanese Craft</span>
+  </footer>
+
+</div>
+
+<script>
+  const form = document.getElementById('gensakuForm');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value.trim();
+    if (!email) return;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+
+      if (res.ok) {
+        document.getElementById('formArea').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch {
+      alert('Something went wrong. Please try again.');
+    }
+  });
+</script>
+
+</body>
+</html>
